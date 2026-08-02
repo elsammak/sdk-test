@@ -8,13 +8,25 @@ let package = Package(
         .iOS(.v15)
     ],
     products: [
-        .library(name: "FocalSDK", targets: ["FocalSDK"])
+        .library(name: "FocalSDK", targets: ["FocalSDK", "FocalSDKDependencies"])
+    ],
+    dependencies: [
+        .package(
+            url: "https://github.com/apple/swift-protobuf.git",
+            from: "1.28.1"
+        )
     ],
     targets: [
         .binaryTarget(
             name: "FocalSDK",
-            url: "https://github.com/elsammak/sdk-test/releases/download/ios%2Fv1.1.2/FocalSDK.xcframework.zip",
-            checksum: "e5456e6236c5443f8b5661792c52d5b7dcff00434f789883652e61831988150f"
+            url: "https://github.com/elsammak/sdk-test/releases/download/ios%2Fv1.1.3/FocalSDK.xcframework.zip",
+            checksum: "255699465426a25dd5a938f47501151299e93c6669c03858fbad953a50a84818"
+        ),
+        .target(
+            name: "FocalSDKDependencies",
+            dependencies: [
+                .product(name: "SwiftProtobuf", package: "swift-protobuf")
+            ]
         )
     ]
 )
