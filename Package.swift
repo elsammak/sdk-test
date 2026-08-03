@@ -19,8 +19,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "FocalSDK",
-            url: "https://github.com/elsammak/sdk-test/releases/download/ios%2Fv1.1.3/FocalSDK.xcframework.zip",
-            checksum: "255699465426a25dd5a938f47501151299e93c6669c03858fbad953a50a84818"
+            url: "https://github.com/elsammak/sdk-test/releases/download/ios%2Fv1.1.4/FocalSDK.xcframework.zip",
+            checksum: "82aaf6ce1c29f486be53da8089c150a3faef525ebdb028f3a9c93ea34fe46751"
         ),
         .target(
             name: "FocalSDKDependencies",
