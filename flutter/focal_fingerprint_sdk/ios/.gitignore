@@ -36,3 +36,7 @@ Icon?
 /Flutter/Generated.xcconfig
 /Flutter/ephemeral/
 /Flutter/flutter_export_environment.sh
+
+# Downloaded by focal_fingerprint_sdk.podspec at pod-install time.
+Frameworks/
+focal_fingerprint_sdk/.build/
