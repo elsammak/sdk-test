@@ -1,0 +1,41 @@
+PODS:
+  - Flutter (1.0.0)
+  - focal_fingerprint_sdk (0.0.1):
+    - Flutter
+    - FocalSDK (~> 2.2.0)
+  - FocalSDK (2.2.3)
+  - integration_test (0.0.1):
+    - Flutter
+  - permission_handler_apple (9.3.0):
+    - Flutter
+
+DEPENDENCIES:
+  - Flutter (from `Flutter`)
+  - focal_fingerprint_sdk (from `.symlinks/plugins/focal_fingerprint_sdk/ios`)
+  - integration_test (from `.symlinks/plugins/integration_test/ios`)
+  - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
+
+SPEC REPOS:
+  https://dl.cloudsmith.io/10Ix58A4SR5wiPaL/mozn-sdk/focal-sdk/cocoapods/index.git:
+    - FocalSDK
+
+EXTERNAL SOURCES:
+  Flutter:
+    :path: Flutter
+  focal_fingerprint_sdk:
+    :path: ".symlinks/plugins/focal_fingerprint_sdk/ios"
+  integration_test:
+    :path: ".symlinks/plugins/integration_test/ios"
+  permission_handler_apple:
+    :path: ".symlinks/plugins/permission_handler_apple/ios"
+
+SPEC CHECKSUMS:
+  Flutter: e0871f40cf51350855a761d2e70bf5af5b9b5de7
+  focal_fingerprint_sdk: 2e52036092f256fa76e2ff0606f5773949e94d0f
+  FocalSDK: d1f5737bbc051007b944b9ca0001c2d5110c639a
+  integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
+  permission_handler_apple: 4ed2196e43d0651e8ff7ca3483a069d469701f2d
+
+PODFILE CHECKSUM: c52fef3fd1b5016400df3beef907041ae6bf0c04
+
+COCOAPODS: 1.16.2

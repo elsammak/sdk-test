@@ -1,0 +1,87 @@
+group = "com.focal.focal_fingerprint_sdk"
+version = "1.1.0"
+
+buildscript {
+    ext.kotlin_version = "2.2.10"
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath("com.android.tools.build:gradle:8.7.3")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version")
+       // classpath("io.flutter:flutter_embedding_debug:1.0.0-27f6886ef5709e049e3ee0151d962fcb57a4eb0e")
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://developer.huawei.com/repo/")
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/elsammak/sdk-test")
+            credentials {
+                username = providers.gradleProperty("gpr.user").orNull
+                    ?: System.getenv("GITHUB_PACKAGES_USER")
+                password = providers.gradleProperty("gpr.key").orNull
+                    ?: System.getenv("GITHUB_PACKAGES_TOKEN")
+            }
+        }
+    }
+}
+
+apply plugin: "com.android.library"
+apply plugin: "kotlin-android"
+
+android {
+    namespace = "com.focal.focal_fingerprint_sdk"
+
+    compileSdk = 35
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled = true
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    sourceSets {
+        main.java.srcDirs += "src/main/kotlin"
+        test.java.srcDirs += "src/test/kotlin"
+    }
+
+    defaultConfig {
+        minSdk = 23
+    }
+
+    dependencies {
+        testImplementation("org.jetbrains.kotlin:kotlin-test")
+        testImplementation("org.mockito:mockito-core:5.0.0")
+        implementation("com.mozn.fingerprintsdk:focal-sdk:1.1.2")
+
+        // AndroidX dependencies
+        implementation("androidx.annotation:annotation:1.9.1")
+        implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.4")
+        implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+
+        coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.3")
+    }
+
+    testOptions {
+        unitTests.all {
+            useJUnitPlatform()
+
+            testLogging {
+               events "passed", "skipped", "failed", "standardOut", "standardError"
+               outputs.upToDateWhen {false}
+               showStandardStreams = true
+            }
+        }
+    }
+}
